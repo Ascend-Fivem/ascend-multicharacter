@@ -6,6 +6,7 @@ description 'Allows players to create multiple characters'
 version '1.5.0'
 
 shared_scripts {
+    '@ascend-base/bridge/qb/names.lua', -- keep first
     '@ascend-base/shared/locale.lua',
     'locales/en.lua',
     'locales/*.lua',
@@ -40,3 +41,5 @@ dependencies {
     'ascend-base',
     'ascend-spawn'
 }
+
+provide 'qb-multicharacter'
