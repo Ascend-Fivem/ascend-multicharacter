@@ -224,10 +224,10 @@ RegisterNUICallback('cDataPed', function(nData, cb)
         local model = cached_player_skins[cData.citizenid].model
         local data = cached_player_skins[cData.citizenid].data
 
-        model = model ~= nil and tonumber(model) or false
+        model = model and (tonumber(model) or joaat(model)) or false -- illenium-appearance saves the model's name
 
         if model ~= nil then
-            initializePedModel(model, json.decode(data))
+            initializePedModel(model, data and json.decode(data))
         else
             initializePedModel()
         end
