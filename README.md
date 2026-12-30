@@ -1,11 +1,57 @@
 # ascend-multicharacter
-Multi Character Feature for ascend-Core Framework :people_holding_hands:
 
-Added support for setting default number of characters per player per Rockstar license
+Several characters for each player, for `ascend-base`, on ZexM.
+
+It needs `ascend-base`, `ox_lib` and the database (`zex_sql`), started before it. With `zex_character`, each character also has its own look:
+
+```cfg
+ensure zex_character
+ensure ascend-multicharacter
+```
+
+As long as it runs, `ascend-base` lets the players choose. Without it, their last character is loaded, as before.
+
+It makes its table `ascend_looks` by itself. The characters that are already in the table `players` are kept, with their look.
+
+## For the players
+
+- When they join, they see their characters. A click on one shows it, with its clothes. The green button, or a double click, plays it where it was left.
+- **+** makes a new one: name, nationality, gender and date of birth. Then the screen of `zex_character` opens to choose the person and the clothes. The starter items of `ascend-base` are in the inventory.
+- A character without a look yet gets that screen the first time it is played.
+- The red button deletes a character for good, with its money, its items and its vehicles.
+- They are alone in their own world while they choose.
+
+## Commands
+
+| Command | Who | What |
+|---|---|---|
+| `/logout` | admin | Goes back to the choice of the character. Not in a vehicle, not while down |
+| `/deletechar <citizen id>` | god | Deletes the character of a player, even if they are playing it: they are sent out |
+| `/closeNUI` | everybody | Closes the window if it stays open while they play |
+
+## Settings
+
+They are in `config.lua`: where the players stand and the camera, how many characters each one can have, the delete button, the ages. The names have 2 to 16 letters, without the words of `data/badwords.json`. The countries are in `data/countries.json`.
+
+The language is the one of `qb_locale`. A text that is not translated yet is shown in English.
+
+## For your scripts
+
+After `Ascend.Player.Logout(source)`, this shows the choice again:
+
+```lua
+TriggerClientEvent('ascend-multicharacter:client:chooseChar', source)
+```
+
+`zex_character` only keeps one look for each player, in its table `zex_character`: the one of the character they play. The others wait in `ascend_looks`. To read the look of the one they play, use `exports.zex_character:GetCharacter(source)`.
+
+## What is not here any more
+
+`ascend-spawn`, `ascend-apartments`, `ascend-houses` and `ascend-clothing` are not on this server: a new character arrives at `Ascend.Config.DefaultSpawn`, the others where they were left. So `Config.SkipSelection` is gone.
 
 # License
 
-    ascend Framework
+    Ascend Framework
     Copyright (C) 2021 Joshua Eger
 
     This program is free software: you can redistribute it and/or modify
@@ -20,32 +66,3 @@ Added support for setting default number of characters per player per Rockstar l
 
     You should have received a copy of the GNU General Public License
     along with this program.  If not, see <https://www.gnu.org/licenses/>
-
-
-## Dependencies
-- [ascend-core](https://github.com/ascendfivem/ascend-core)
-- [ascend-spawn](https://github.com/ascendfivem/ascend-spawn) - Spawn selector
-- [ascend-apartments](https://github.com/ascendfivem/ascend-apartments) - For giving the player a apartment after creating a character.
-- [ascend-clothing](https://github.com/ascendfivem/ascend-clothing) - For the character creation and saving outfits.
-- [ascend-weathersync](https://github.com/ascendfivem/ascend-weathersync) - For adjusting the weather while player is creating a character.
-
-## Screenshots
-![Character Selection](https://cdn.discordapp.com/attachments/934470871333105674/1014215694394589294/unknown.png)
-![Character Registration](https://cdn.discordapp.com/attachments/934470871333105674/1014215687700488304/unknown.png)
-
-## Features
-- Ability to create up to 5 characters and delete any character.
-- Ability to see character information during selection.
-
-## Installation
-### Manual
-- Download the script and put it in the `[ascend]` directory.
-- Add the following code to your server.cfg/resouces.cfg
-```
-ensure ascend-base
-ensure ascend-multicharacter
-ensure ascend-spawn
-ensure ascend-apartments
-ensure ascend-clothing
-ensure ascend-weathersync
-```
